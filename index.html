@@ -2436,6 +2436,7 @@ function showProfile() {
     <div class="mrow" onclick="toggleTheme()"><span class="art grad-c">◐</span><div class="mid"><div class="it-title">Tema</div><div class="it-sub">Claro / Escuro</div></div><span id="theme-ic" style="color:var(--primary);font-size:18px">${state.theme === 'light' ? '🌙' : '☀️'}</span></div>
     <div class="mrow" id="apk-row" onclick="downloadApk()" style="margin-top:6px"><span class="art grad-e">🤖</span><div class="mid"><div class="it-title">Pulsa para Android</div><div class="it-sub" id="apk-ver">Verificando…</div></div><span style="color:var(--primary);font-size:20px">⤓</span></div>
     <div class="mrow" onclick="toggleTvMode()"><span class="art grad-b">TV</span><div class="mid"><div class="it-title">Modo TV (10 pés)</div><div class="it-sub">${PULSA_TV ? 'Ligado · navegue com o controle' : 'Desligado · toque ou teclado'}</div></div><span style="color:var(--primary);font-size:18px">${PULSA_TV ? '✓' : ''}</span></div>
+    <div class="mrow" onclick="openPrivacyPolicy()"><span class="art grad-a">🛡️</span><div class="mid"><div class="it-title">Política de Privacidade</div><div class="it-sub">O que o Pulsa guarda e o que envia</div></div><span style="color:var(--primary);font-size:18px">›</span></div>
     <div id="modal-actions"><button class="btn secondary" onclick="closeModal()">Fechar</button><button class="btn" onclick="saveNick()">Salvar</button></div>`;
   $('modal-wrap').classList.add('show');
   loadApkInfo().then(() => { const v = $('apk-ver'); if (v && APK_INFO.url) v.textContent = 'Android · versão ' + APK_INFO.ver + ' · tocar para baixar'; });
@@ -2451,6 +2452,10 @@ async function loadApkInfo() {
 function downloadApk() {
   if (!APK_INFO.url) { toast('URL do APK indisponível.'); return; }
   window.location.href = APK_INFO.url;
+}
+function openPrivacyPolicy() {
+  closeModal();
+  window.open('./privacidade.html', '_blank', 'noopener');
 }
 function applyTheme() { document.documentElement.classList.toggle('light', (state.theme || 'dark') === 'light'); }
 function toggleTheme() {
