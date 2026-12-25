@@ -112,6 +112,7 @@
     <li><strong>Organização da biblioteca:</strong> filas, playlists, favoritas, marcadores, histórico de streaming e correções de nomes de faixas.</li>
     <li><strong>Reprodução e DJ:</strong> histórico de reproduções, pulos, tempo ouvido, avaliações, metas por dispositivo, memórias e preferências da DJ virtual.</li>
     <li><strong>Perfil e configuração:</strong> apelido, status, foto, equalizador, perfis de som, efeitos visuais, alarmes e demais preferências.</li>
+    <li><strong>Palavra de ativação personalizada:</strong> quando você grava a sua própria palavra (Configurações → DJ), fica guardado apenas o desenho de energia dela — medições de volume em janelas de 50 ms — e nunca a gravação de voz. A comparação com o que é dito acontece no aparelho, e nada é enviado ao servidor; a opção “Apagar” remove esse desenho.</li>
     <li><strong>Podcasts e vídeos:</strong> transcrições, respostas da IA, marcações de propaganda, progresso e arquivos baixados.</li>
     <li><strong>Diagnóstico local:</strong> logs de erros e atividades, com limite de tamanho e sem parâmetros de URL.</li>
     <li><strong>Credenciais e tokens:</strong> hashes, senhas e tokens necessários aos serviços são guardados usando o Android Keystore quando disponível.</li>
@@ -163,7 +164,7 @@
     </thead>
     <tbody>
       <tr><td>Áudio e vídeo</td><td>Listar e reproduzir músicas, vídeos e podcasts disponíveis no aparelho</td></tr>
-      <tr><td>Microfone</td><td>Mãos-livres, comandos de voz e identificação da música em reprodução</td></tr>
+      <tr><td>Microfone</td><td>Mãos-livres, comandos de voz, identificação da música em reprodução e a palavra de ativação personalizada (comparada no aparelho)</td></tr>
       <tr><td>Câmera</td><td>Ler o QR Code de uma sessão “ouvir juntos”</td></tr>
       <tr><td>Notificações</td><td>Mostrar controles de reprodução, atualizações e avisos de serviço</td></tr>
       <tr><td>Internet e estado da rede</td><td>Serviços online, sincronização, atualização, podcasts, rádio e transmissão de mídia</td></tr>
@@ -175,6 +176,7 @@
 
   <h2>6. Rede local, TVs e segurança</h2>
   <p>O servidor público do Pulsa usa HTTPS. Nos modos de servidor local, TV e DLNA, a comunicação pode ocorrer por HTTP dentro da sua rede local. Nesse caso, tokens e dados podem atravessar a rede sem criptografia; prefira HTTPS e uma rede confiável. O aplicativo permite o modo local porque servidores de TV e dispositivos da mesma rede podem não oferecer HTTPS.</p>
+  <p>Algumas estações de rádio que vêm por padrão no app só oferecem transmissão em HTTP. Para tocá-las, o app se conecta a esses servidores de rádio em texto claro — mas apenas para receber o áudio público; nenhum dado pessoal é enviado a eles. Texto claro para qualquer outro endereço fica bloqueado pelo sistema.</p>
   <p>Ao projetar para uma TV, o app pode abrir temporariamente um servidor HTTP na sua rede local para entregar o arquivo ao aparelho receptor. Esse servidor só fica ativo enquanto a sessão de projeção estiver em andamento.</p>
   <p>Tokens e segredos são guardados localmente com proteção do Android Keystore quando disponível. Os logs locais têm tamanho limitado e removem parâmetros de consulta dos endereços registrados.</p>
 
